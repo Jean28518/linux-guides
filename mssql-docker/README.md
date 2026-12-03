@@ -11,8 +11,6 @@ vim docker-compose.yml
 services:
   mssql:
     image: mcr.microsoft.com/mssql/server:2025-latest
-    container_name: mssql
-    hostname: mssql
     restart: unless-stopped
     environment:
       ACCEPT_EULA: "Y"
