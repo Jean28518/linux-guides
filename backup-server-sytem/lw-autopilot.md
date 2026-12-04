@@ -21,7 +21,7 @@ REPO_PW=$(pwgen 32 1)
 export BORG_PASSPHRASE=$REPO_PW 
 borg init --encryption=repokey-blake2 ssh://$USER@$HOSTNAME:$PORT/./$REPO_NAME
 BORG_KEY=$(borg key export ssh://$USER@$HOSTNAME:$PORT/./$REPO_NAME)
-echo "$REPO_PW" /etc/libre-workspace-autopilot/backup-passphrase
+echo "$REPO_PW" > /etc/libre-workspace-autopilot/backup-passphrase
 chmod 600 /etc/libre-workspace-autopilot/backup-passphrase
 lw-autopilot config set backup.repository ssh://$USER@$HOSTNAME:$PORT/./$REPO_NAME 
 lw-autopilot config set backup.passphrase_file /etc/libre-workspace-autopilot/backup-passphrase
