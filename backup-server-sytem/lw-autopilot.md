@@ -14,7 +14,7 @@ PORT=23
 REPO_NAME=borg-server1
 
 apt update
-apt install borg pwgen -y 
+apt install borgbackup pwgen -y 
 ssh-keygen
 ssh-copy-id -i .ssh/id_ed25519 -p $PORT -s $USER@$HOSTNAME
 REPO_PW=$(pwgen 32 1) 
