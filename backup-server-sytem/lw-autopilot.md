@@ -16,7 +16,7 @@ PORT=23
 REPO_NAME=borg-server1
 
 apt update
-apt install borgbackup pwgen -y 
+apt install borgbackup python3-pyfuse3 pwgen -y 
 ssh-keygen
 ssh-copy-id -i .ssh/id_ed25519 -p $PORT -s $USER@$HOSTNAME
 ```
@@ -59,7 +59,8 @@ REPO_NAME=borg-server1
 export BORG_REPO=ssh://$USER@$HOSTNAME:$PORT/./$REPO_NAME
 export BORG_PASSCOMMAND="cat /etc/libre-workspace-autopilot/backup-passphrase"
 borg list
-mkdir /root/restore && cd /root/restore
-# Replace ARCHIVE_NAME with an archive name from "borg list"
-borg extract ::ARCHIVE_NAME etc/hostname
+borg mount ssh://$USER@$HOSTNAME:$PORT/./$REPO_NAME /mnt
+tree /mnt -L 3
+# cp files with cp -ra 
+borg umount /mnt
 ```
