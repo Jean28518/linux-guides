@@ -47,10 +47,10 @@ sudo ufw enable
 ## Setup automatic restart
 ```bash
 sudo crontab -e
-50 1 * * 0 reboot # sunday at 1:50 am
+50 1 * * 0 /sbin/reboot 
 
 # Or
-50 1 * * * reboot # daily at 1:50 am
+50 1 * * * /sbin/reboot # daily at 1:50 am
 
 ```
 
