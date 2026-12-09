@@ -1,5 +1,11 @@
 # Implement basic security hardening for debian trixie server
 
+## Libre Workspace Autopilot (optional)
+
+```bash
+wget -qO- https://gitlab.jf-vogelbacher.de/jean/libre-workspace-autopilot/-/raw/main/install.sh | sudo bash
+```
+
 ## Install basic packages
 
 ```bash
